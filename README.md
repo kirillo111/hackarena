@@ -160,4 +160,4 @@ tests/Feature/             Feature-тести (Pest)
 
 ## Автор
 
-Кирило Шарудило — [GitHub](https://github.com/kirillo111)
+Кирило Шарудило, група С-54 — [GitHub](https://github.com/kirillo111) · [LinkedIn](https://www.linkedin.com/in/kyrylo-sharudylo-bbb016319/)
