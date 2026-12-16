@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1365 740" width="1365" height="740" font-family="Helvetica, Arial, sans-serif">
+<rect width="1365" height="740" fill="#ffffff"/>
+<text x="40" y="44" font-size="20" font-weight="700" fill="#0a0b0d">HackArena — ER-діаграма бази даних</text>
+<text x="40" y="66" font-size="12" fill="#6b7079" font-family="Menlo, Consolas, 'Courier New', monospace">MySQL 8 · 4 таблиці предметної області · зв'язки «один до багатьох»</text>
+<g>
+<rect x="40" y="130" width="250" height="276" fill="#fff" stroke="#0a0b0d" stroke-width="1.2"/>
+<rect x="40" y="130" width="250" height="42" fill="#0a0b0d"/>
+<rect x="40" y="169" width="250" height="3" fill="#d4ff3a"/>
+<text x="54" y="156" font-size="15" font-weight="700" fill="#fff" font-family="Menlo, Consolas, 'Courier New', monospace">users</text>
+<text x="52" y="189" font-size="10" font-weight="700" fill="#b45309" font-family="Menlo, Consolas, 'Courier New', monospace">PK</text>
+<text x="80" y="189" font-size="12.5" font-weight="700" fill="#0a0b0d">id</text>
+<text x="278" y="189" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">bigint</text>
+<rect x="41" y="198" width="248" height="26" fill="#f4f5f7"/>
+<text x="80" y="215" font-size="12.5" font-weight="400" fill="#0a0b0d">name</text>
+<text x="278" y="215" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(255)</text>
+<text x="52" y="241" font-size="10" font-weight="700" fill="#047857" font-family="Menlo, Consolas, 'Courier New', monospace">UQ</text>
+<text x="80" y="241" font-size="12.5" font-weight="400" fill="#0a0b0d">email</text>
+<text x="278" y="241" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(255)</text>
+<rect x="41" y="250" width="248" height="26" fill="#f4f5f7"/>
+<text x="80" y="267" font-size="12.5" font-weight="400" fill="#0a0b0d">email_verified_at</text>
+<text x="278" y="267" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">timestamp</text>
+<text x="80" y="293" font-size="12.5" font-weight="400" fill="#0a0b0d">password</text>
+<text x="278" y="293" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(255)</text>
+<rect x="41" y="302" width="248" height="26" fill="#f4f5f7"/>
+<text x="52" y="319" font-size="10" font-weight="700" fill="#6b7079" font-family="Menlo, Consolas, 'Courier New', monospace">IX</text>
+<text x="80" y="319" font-size="12.5" font-weight="400" fill="#0a0b0d">role</text>
+<text x="278" y="319" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(20)</text>
+<text x="80" y="345" font-size="12.5" font-weight="400" fill="#0a0b0d">remember_token</text>
+<text x="278" y="345" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(100)</text>
+<rect x="41" y="354" width="248" height="26" fill="#f4f5f7"/>
+<text x="80" y="371" font-size="12.5" font-weight="400" fill="#0a0b0d">created_at</text>
+<text x="278" y="371" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">timestamp</text>
+<text x="80" y="397" font-size="12.5" font-weight="400" fill="#0a0b0d">updated_at</text>
+<text x="278" y="397" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">timestamp</text>
+</g>
+<g>
+<rect x="385" y="130" width="260" height="274" fill="#fff" stroke="#0a0b0d" stroke-width="1.2"/>
+<rect x="385" y="130" width="260" height="42" fill="#0a0b0d"/>
+<rect x="385" y="169" width="260" height="3" fill="#d4ff3a"/>
+<text x="399" y="156" font-size="15" font-weight="700" fill="#fff" font-family="Menlo, Consolas, 'Courier New', monospace">applications</text>
+<text x="397" y="189" font-size="10" font-weight="700" fill="#b45309" font-family="Menlo, Consolas, 'Courier New', monospace">PK</text>
+<text x="425" y="189" font-size="12.5" font-weight="700" fill="#0a0b0d">id</text>
+<text x="633" y="189" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">bigint</text>
+<rect x="386" y="198" width="258" height="26" fill="#f4f5f7"/>
+<text x="397" y="215" font-size="10" font-weight="700" fill="#1d4ed8" font-family="Menlo, Consolas, 'Courier New', monospace">FK</text>
+<text x="425" y="215" font-size="12.5" font-weight="700" fill="#0a0b0d">user_id</text>
+<text x="633" y="215" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">bigint</text>
+<text x="397" y="241" font-size="10" font-weight="700" fill="#1d4ed8" font-family="Menlo, Consolas, 'Courier New', monospace">FK</text>
+<text x="425" y="241" font-size="12.5" font-weight="700" fill="#0a0b0d">item_id</text>
+<text x="633" y="241" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">bigint</text>
+<rect x="386" y="250" width="258" height="26" fill="#f4f5f7"/>
+<text x="425" y="267" font-size="12.5" font-weight="400" fill="#0a0b0d">status</text>
+<text x="633" y="267" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(20)</text>
+<text x="397" y="293" font-size="10" font-weight="700" fill="#047857" font-family="Menlo, Consolas, 'Courier New', monospace">UQ</text>
+<text x="425" y="293" font-size="12.5" font-weight="400" fill="#0a0b0d">ticket_code</text>
+<text x="633" y="293" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(20)</text>
+<rect x="386" y="302" width="258" height="26" fill="#f4f5f7"/>
+<text x="425" y="319" font-size="12.5" font-weight="400" fill="#0a0b0d">cancelled_at</text>
+<text x="633" y="319" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">timestamp</text>
+<text x="425" y="345" font-size="12.5" font-weight="400" fill="#0a0b0d">created_at</text>
+<text x="633" y="345" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">timestamp</text>
+<rect x="386" y="354" width="258" height="26" fill="#f4f5f7"/>
+<text x="425" y="371" font-size="12.5" font-weight="400" fill="#0a0b0d">updated_at</text>
+<text x="633" y="371" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">timestamp</text>
+<line x1="385" y1="380" x2="645" y2="380" stroke="#c9ccd2"/>
+<text x="397" y="396" font-size="10.5" fill="#047857" font-family="Menlo, Consolas, 'Courier New', monospace">UNIQUE (user_id, item_id)</text>
+</g>
+<g>
+<rect x="740" y="130" width="260" height="458" fill="#fff" stroke="#0a0b0d" stroke-width="1.2"/>
+<rect x="740" y="130" width="260" height="42" fill="#0a0b0d"/>
+<rect x="740" y="169" width="260" height="3" fill="#d4ff3a"/>
+<text x="754" y="156" font-size="15" font-weight="700" fill="#fff" font-family="Menlo, Consolas, 'Courier New', monospace">items</text>
+<text x="752" y="189" font-size="10" font-weight="700" fill="#b45309" font-family="Menlo, Consolas, 'Courier New', monospace">PK</text>
+<text x="780" y="189" font-size="12.5" font-weight="700" fill="#0a0b0d">id</text>
+<text x="988" y="189" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">bigint</text>
+<rect x="741" y="198" width="258" height="26" fill="#f4f5f7"/>
+<text x="752" y="215" font-size="10" font-weight="700" fill="#1d4ed8" font-family="Menlo, Consolas, 'Courier New', monospace">FK</text>
+<text x="780" y="215" font-size="12.5" font-weight="700" fill="#0a0b0d">category_id</text>
+<text x="988" y="215" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">bigint</text>
+<text x="752" y="241" font-size="10" font-weight="700" fill="#1d4ed8" font-family="Menlo, Consolas, 'Courier New', monospace">FK</text>
+<text x="780" y="241" font-size="12.5" font-weight="700" fill="#0a0b0d">user_id</text>
+<text x="988" y="241" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">bigint</text>
+<rect x="741" y="250" width="258" height="26" fill="#f4f5f7"/>
+<text x="752" y="267" font-size="10" font-weight="700" fill="#6b7079" font-family="Menlo, Consolas, 'Courier New', monospace">IX</text>
+<text x="780" y="267" font-size="12.5" font-weight="400" fill="#0a0b0d">title</text>
+<text x="988" y="267" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(150)</text>
+<text x="780" y="293" font-size="12.5" font-weight="400" fill="#0a0b0d">description</text>
+<text x="988" y="293" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">text</text>
+<rect x="741" y="302" width="258" height="26" fill="#f4f5f7"/>
+<text x="780" y="319" font-size="12.5" font-weight="400" fill="#0a0b0d">type</text>
+<text x="988" y="319" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(20)</text>
+<text x="780" y="345" font-size="12.5" font-weight="400" fill="#0a0b0d">level</text>
+<text x="988" y="345" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(20)</text>
+<rect x="741" y="354" width="258" height="26" fill="#f4f5f7"/>
+<text x="780" y="371" font-size="12.5" font-weight="400" fill="#0a0b0d">format</text>
+<text x="988" y="371" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(20)</text>
+<text x="780" y="397" font-size="12.5" font-weight="400" fill="#0a0b0d">location</text>
+<text x="988" y="397" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(150)</text>
+<rect x="741" y="406" width="258" height="26" fill="#f4f5f7"/>
+<text x="752" y="423" font-size="10" font-weight="700" fill="#6b7079" font-family="Menlo, Consolas, 'Courier New', monospace">IX</text>
+<text x="780" y="423" font-size="12.5" font-weight="400" fill="#0a0b0d">starts_at</text>
+<text x="988" y="423" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">datetime</text>
+<text x="780" y="449" font-size="12.5" font-weight="400" fill="#0a0b0d">ends_at</text>
+<text x="988" y="449" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">datetime</text>
+<rect x="741" y="458" width="258" height="26" fill="#f4f5f7"/>
+<text x="780" y="475" font-size="12.5" font-weight="400" fill="#0a0b0d">capacity</text>
+<text x="988" y="475" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">int unsigned</text>
+<text x="752" y="501" font-size="10" font-weight="700" fill="#6b7079" font-family="Menlo, Consolas, 'Courier New', monospace">IX</text>
+<text x="780" y="501" font-size="12.5" font-weight="400" fill="#0a0b0d">status</text>
+<text x="988" y="501" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(20)</text>
+<rect x="741" y="510" width="258" height="26" fill="#f4f5f7"/>
+<text x="780" y="527" font-size="12.5" font-weight="400" fill="#0a0b0d">image_path</text>
+<text x="988" y="527" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(255)</text>
+<text x="780" y="553" font-size="12.5" font-weight="400" fill="#0a0b0d">created_at</text>
+<text x="988" y="553" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">timestamp</text>
+<rect x="741" y="562" width="258" height="26" fill="#f4f5f7"/>
+<text x="780" y="579" font-size="12.5" font-weight="400" fill="#0a0b0d">updated_at</text>
+<text x="988" y="579" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">timestamp</text>
+</g>
+<g>
+<rect x="1095" y="130" width="230" height="250" fill="#fff" stroke="#0a0b0d" stroke-width="1.2"/>
+<rect x="1095" y="130" width="230" height="42" fill="#0a0b0d"/>
+<rect x="1095" y="169" width="230" height="3" fill="#d4ff3a"/>
+<text x="1109" y="156" font-size="15" font-weight="700" fill="#fff" font-family="Menlo, Consolas, 'Courier New', monospace">categories</text>
+<text x="1107" y="189" font-size="10" font-weight="700" fill="#b45309" font-family="Menlo, Consolas, 'Courier New', monospace">PK</text>
+<text x="1135" y="189" font-size="12.5" font-weight="700" fill="#0a0b0d">id</text>
+<text x="1313" y="189" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">bigint</text>
+<rect x="1096" y="198" width="228" height="26" fill="#f4f5f7"/>
+<text x="1107" y="215" font-size="10" font-weight="700" fill="#047857" font-family="Menlo, Consolas, 'Courier New', monospace">UQ</text>
+<text x="1135" y="215" font-size="12.5" font-weight="400" fill="#0a0b0d">name</text>
+<text x="1313" y="215" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(100)</text>
+<text x="1107" y="241" font-size="10" font-weight="700" fill="#047857" font-family="Menlo, Consolas, 'Courier New', monospace">UQ</text>
+<text x="1135" y="241" font-size="12.5" font-weight="400" fill="#0a0b0d">slug</text>
+<text x="1313" y="241" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(100)</text>
+<rect x="1096" y="250" width="228" height="26" fill="#f4f5f7"/>
+<text x="1107" y="267" font-size="10" font-weight="700" fill="#047857" font-family="Menlo, Consolas, 'Courier New', monospace">UQ</text>
+<text x="1135" y="267" font-size="12.5" font-weight="400" fill="#0a0b0d">code</text>
+<text x="1313" y="267" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(6)</text>
+<text x="1135" y="293" font-size="12.5" font-weight="400" fill="#0a0b0d">description</text>
+<text x="1313" y="293" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(500)</text>
+<rect x="1096" y="302" width="228" height="26" fill="#f4f5f7"/>
+<text x="1135" y="319" font-size="12.5" font-weight="400" fill="#0a0b0d">color</text>
+<text x="1313" y="319" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">varchar(7)</text>
+<text x="1135" y="345" font-size="12.5" font-weight="400" fill="#0a0b0d">created_at</text>
+<text x="1313" y="345" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">timestamp</text>
+<rect x="1096" y="354" width="228" height="26" fill="#f4f5f7"/>
+<text x="1135" y="371" font-size="12.5" font-weight="400" fill="#0a0b0d">updated_at</text>
+<text x="1313" y="371" font-size="11" fill="#6b7079" text-anchor="end" font-family="Menlo, Consolas, 'Courier New', monospace">timestamp</text>
+</g>
+<path d="M290 185.0 H337.5 V211.0 H385" fill="none" stroke="#0a0b0d" stroke-width="1.4"/><line x1="296" y1="178.0" x2="296" y2="192.0" stroke="#0a0b0d" stroke-width="1.4"/><line x1="301" y1="178.0" x2="301" y2="192.0" stroke="#0a0b0d" stroke-width="1.4"/><line x1="373" y1="211.0" x2="385" y2="204.0" stroke="#0a0b0d" stroke-width="1.4"/><line x1="373" y1="211.0" x2="385" y2="211.0" stroke="#0a0b0d" stroke-width="1.4"/><line x1="373" y1="211.0" x2="385" y2="218.0" stroke="#0a0b0d" stroke-width="1.4"/><text x="296" y="175.0" font-size="11" font-weight="700" fill="#0a0b0d" text-anchor="start">1</text><text x="379" y="201.0" font-size="11" font-weight="700" fill="#0a0b0d" text-anchor="end">N</text><text x="337.5" y="251.0" font-size="9.5" fill="#6b7079" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace">user_id</text><text x="337.5" y="264.0" font-size="9.5" fill="#b91c1c" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace">CASCADE</text>
+<path d="M740 185.0 H692.5 V237.0 H645" fill="none" stroke="#0a0b0d" stroke-width="1.4"/><line x1="729" y1="178.0" x2="729" y2="192.0" stroke="#0a0b0d" stroke-width="1.4"/><line x1="734" y1="178.0" x2="734" y2="192.0" stroke="#0a0b0d" stroke-width="1.4"/><line x1="657" y1="237.0" x2="645" y2="230.0" stroke="#0a0b0d" stroke-width="1.4"/><line x1="657" y1="237.0" x2="645" y2="237.0" stroke="#0a0b0d" stroke-width="1.4"/><line x1="657" y1="237.0" x2="645" y2="244.0" stroke="#0a0b0d" stroke-width="1.4"/><text x="734" y="175.0" font-size="11" font-weight="700" fill="#0a0b0d" text-anchor="end">1</text><text x="651" y="227.0" font-size="11" font-weight="700" fill="#0a0b0d" text-anchor="start">N</text><text x="692.5" y="277.0" font-size="9.5" fill="#6b7079" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace">item_id</text><text x="692.5" y="290.0" font-size="9.5" fill="#b91c1c" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace">RESTRICT</text>
+<path d="M1095 185.0 H1047.5 V211.0 H1000" fill="none" stroke="#0a0b0d" stroke-width="1.4"/><line x1="1084" y1="178.0" x2="1084" y2="192.0" stroke="#0a0b0d" stroke-width="1.4"/><line x1="1089" y1="178.0" x2="1089" y2="192.0" stroke="#0a0b0d" stroke-width="1.4"/><line x1="1012" y1="211.0" x2="1000" y2="204.0" stroke="#0a0b0d" stroke-width="1.4"/><line x1="1012" y1="211.0" x2="1000" y2="211.0" stroke="#0a0b0d" stroke-width="1.4"/><line x1="1012" y1="211.0" x2="1000" y2="218.0" stroke="#0a0b0d" stroke-width="1.4"/><text x="1089" y="175.0" font-size="11" font-weight="700" fill="#0a0b0d" text-anchor="end">1</text><text x="1006" y="201.0" font-size="11" font-weight="700" fill="#0a0b0d" text-anchor="start">N</text><text x="1047.5" y="251.0" font-size="9.5" fill="#6b7079" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace">category_id</text><text x="1047.5" y="264.0" font-size="9.5" fill="#b91c1c" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace">RESTRICT</text>
+<path d="M165 130 V96 H870 V130" fill="none" stroke="#0a0b0d" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="158" y1="124" x2="172" y2="124" stroke="#0a0b0d" stroke-width="1.4"/><line x1="158" y1="119" x2="172" y2="119" stroke="#0a0b0d" stroke-width="1.4"/>
+<line x1="870" y1="118" x2="863" y2="130" stroke="#0a0b0d" stroke-width="1.4"/><line x1="870" y1="118" x2="870" y2="130" stroke="#0a0b0d" stroke-width="1.4"/><line x1="870" y1="118" x2="877" y2="130" stroke="#0a0b0d" stroke-width="1.4"/>
+<text x="177" y="114" font-size="11" font-weight="700" fill="#0a0b0d">1</text>
+<text x="858" y="114" font-size="11" font-weight="700" fill="#0a0b0d" text-anchor="end">N</text>
+<text x="517.5" y="90" font-size="9.5" fill="#6b7079" text-anchor="middle" font-family="Menlo, Consolas, 'Courier New', monospace">items.user_id — автор події · <tspan fill="#b91c1c">RESTRICT</tspan></text>
+<line x1="40" y1="660" x2="1325" y2="660" stroke="#c9ccd2"/>
+<text x="40" y="682" font-size="10.5" font-weight="700" fill="#b45309" font-family="Menlo, Consolas, 'Courier New', monospace">PK</text>
+<text x="64" y="682" font-size="11.5" fill="#0a0b0d">— первинний ключ</text>
+<text x="215" y="682" font-size="10.5" font-weight="700" fill="#1d4ed8" font-family="Menlo, Consolas, 'Courier New', monospace">FK</text>
+<text x="239" y="682" font-size="11.5" fill="#0a0b0d">— зовнішній ключ</text>
+<text x="390" y="682" font-size="10.5" font-weight="700" fill="#047857" font-family="Menlo, Consolas, 'Courier New', monospace">UQ</text>
+<text x="414" y="682" font-size="11.5" fill="#0a0b0d">— унікальне значення</text>
+<text x="565" y="682" font-size="10.5" font-weight="700" fill="#6b7079" font-family="Menlo, Consolas, 'Courier New', monospace">IX</text>
+<text x="589" y="682" font-size="11.5" fill="#0a0b0d">— індекс</text>
+<text x="40" y="704" font-size="11.5" fill="#0a0b0d">1 ──&lt; N — зв'язок «один до багатьох» (crow's foot).  RESTRICT — батьківський запис не можна видалити, поки є дочірні;  CASCADE — дочірні записи видаляються разом із батьківським.</text>
+</svg>
