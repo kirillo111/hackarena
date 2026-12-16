@@ -1,58 +1,133 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# HackArena
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Платформа реєстрації на кібербезпекові змагання та тренінги: CTF, воркшопи, лекції. Каталог подій із фільтрами, реєстрація з чесним лімітом місць, електронний квиток із QR-кодом і панель організатора зі статистикою.
 
-## About Laravel
+Курсова робота з веброзробки — «Розроблення вебзастосунку платформи реєстрації на кібербезпекові змагання та тренінги «HackArena» з використанням фреймворку Laravel». Виконав курсант групи С-54 Кирило Шарудило (варіант № 21).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+![ER-діаграма](docs/er-diagram.svg)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Можливості
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Для відвідувача й учасника**
 
-## Learning Laravel
+- каталог подій: пошук, фільтри за напрямом, типом, датами й вільними місцями, сортування, пагінація по 9;
+- сторінка події з живим таймером до старту та шкалою заповнення місць;
+- реєстрація й вхід (ролі «учасник» / «адміністратор»);
+- заявка в один клік: ліміт місць перевіряється в транзакції з блокуванням рядка, тож останнє місце не дістанеться двом людям одночасно;
+- скасування та відновлення заявки з тим самим квитком;
+- особистий кабінет і електронний квиток із QR-кодом (друк / PDF).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**Для організатора (`/admin`)**
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- створення, редагування, архівування подій, завантаження обкладинок;
+- подію із заявками не можна видалити — лише архівувати;
+- список учасників події та вивантаження в CSV (відкривається в Excel з кирилицею);
+- перевірка квитків за QR-кодом або вручну;
+- статистика: показники, топ-5 подій, діаграми за напрямами й тижнями;
+- список користувачів з пошуком.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Стек
 
-## Agentic Development
+| | |
+|---|---|
+| Backend | PHP 8.5, Laravel 13, Eloquent ORM, Form Request, Policies |
+| Frontend | Blade, Tailwind CSS 4, Vite, JavaScript (без фреймворків) |
+| База даних | MySQL 8 |
+| Тести | Pest 5 (Feature-тести на SQLite у пам'яті) |
+| Інше | bacon/bacon-qr-code — QR-коди у SVG |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Встановлення
+
+Потрібні: PHP 8.4+, Composer, Node.js 20+, MySQL 8. Найпростіше — [Laravel Herd](https://herd.laravel.com) (PHP і Composer) та [DBngin](https://dbngin.com) (MySQL).
+
+1. Клонувати репозиторій і встановити залежності:
+
+   ```bash
+   git clone https://github.com/kirillo111/hackarena.git
+   cd hackarena
+   composer install
+   npm install
+   ```
+
+2. Створити файл налаштувань і ключ застосунку:
+
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+3. Створити базу даних `hackarena` (кодування `utf8mb4`) і за потреби змінити доступ у `.env`:
+
+   ```sql
+   CREATE DATABASE hackarena CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+
+4. Створити таблиці, заповнити демо-даними та підключити сховище файлів:
+
+   ```bash
+   php artisan migrate:fresh --seed
+   php artisan storage:link
+   ```
+
+5. Зібрати фронтенд:
+
+   ```bash
+   npm run build
+   ```
+
+Сайт відкривається за адресою з `APP_URL` (у Herd — `http://hackarena.test`). Для розробки з гарячим перезавантаженням стилів — `composer run dev`.
+
+Швидкий старт без MySQL: у `.env` вказати `DB_CONNECTION=sqlite` і прибрати інші `DB_*` — Laravel створить файл `database/database.sqlite`.
+
+## Демо-доступ
+
+| Роль | E-mail | Пароль |
+|---|---|---|
+| Адміністратор | `admin@hackarena.test` | `password` |
+| Учасник | `user@hackarena.test` | `password` |
+
+Локально (`APP_ENV=local`) на сторінці входу є кнопки швидкого входу для обох ролей.
+
+Демо-дані: 6 напрямів, 18 подій (14 опублікованих, 2 чернетки, 2 архівні), 51 користувач, понад 300 заявок, одна подія повністю заповнена.
+
+## Тести
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan test
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+130 тестів, серед них 18 сценаріїв для демонстрації на захисті:
 
-## Contributing
+```bash
+php artisan test --filter=Сценарій
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Тести перевіряють права доступу, валідацію, завантаження файлів, ліміт місць і контрольний приклад з методички (20 місць, 15 заявок → 5 вільних → після заявки 4), фільтри каталогу, статистику та демо-дані.
 
-## Code of Conduct
+Тести працюють на SQLite у пам'яті. Блокування рядка `SELECT … FOR UPDATE` реально діє лише в MySQL, тому одночасні заявки варто перевіряти на робочій базі.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Структура
 
-## Security Vulnerabilities
+```
+app/
+  Http/Controllers/        публічні контролери, Auth/ і Admin/
+  Http/Requests/           валідація форм (Form Request)
+  Http/Middleware/         EnsureAdmin — доступ лише для адміністратора
+  Models/                  User, Category, Item (подія), Application (заявка)
+  Policies/                ApplicationPolicy — доступ до квитка
+  Services/                ApplicationService (заявки), StatisticsService
+  Support/QrCode.php       генерація QR-коду
+database/
+  migrations/  factories/  seeders/
+resources/
+  css/app.css              тема Tailwind 4
+  js/modules/              таймери, фільтри, діалог підтвердження, прев'ю зображень
+  views/                   Blade: layouts, components, pages, items, admin, errors
+lang/uk/                   українські повідомлення та форми множини
+docs/                      аналіз предметної області, опис і ER-діаграма БД
+tests/Feature/             Feature-тести (Pest)
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Автор
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Кирило Шарудило — [GitHub](https://github.com/kirillo111)

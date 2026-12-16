@@ -1,5 +1,8 @@
 <?php
 
+use App\Models\Application;
+use App\Models\Item;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -15,7 +18,7 @@ use Tests\TestCase;
 */
 
 pest()->extend(TestCase::class)
- // ->use(RefreshDatabase::class)
+    ->use(RefreshDatabase::class)
     ->in('Feature');
 
 /*
@@ -29,22 +32,30 @@ pest()->extend(TestCase::class)
 |
 */
 
-expect()->extend('toBeOne', function () {
-    return $this->toBe(1);
-});
-
 /*
 |--------------------------------------------------------------------------
-| Functions
+| Допоміжні функції для тестів
 |--------------------------------------------------------------------------
-|
-| While Pest is very powerful out-of-the-box, you may have some testing code specific to your
-| project that you don't want to repeat in every file. Here you can also expose helpers as
-| global functions to help you to reduce the number of lines of code in your test files.
-|
 */
 
-function something()
+function admin(): User
 {
-    // ..
+    return User::factory()->admin()->create();
+}
+
+function participant(array $attributes = []): User
+{
+    return User::factory()->create($attributes);
+}
+
+/** Опублікована майбутня подія. */
+function makeEvent(array $attributes = []): Item
+{
+    return Item::factory()->create($attributes);
+}
+
+/** Активні заявки інших учасників на подію. */
+function fillSeats(Item $item, int $count): void
+{
+    Application::factory()->count($count)->for($item)->create();
 }
