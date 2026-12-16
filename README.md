@@ -4,7 +4,13 @@
 
 Курсова робота з веброзробки — «Розроблення вебзастосунку платформи реєстрації на кібербезпекові змагання та тренінги «HackArena» з використанням фреймворку Laravel». Виконав курсант групи С-54 Кирило Шарудило (варіант № 21).
 
-![ER-діаграма](docs/er-diagram.svg)
+[![tests](https://github.com/kirillo111/hackarena/actions/workflows/tests.yml/badge.svg)](https://github.com/kirillo111/hackarena/actions/workflows/tests.yml)
+![Laravel 13](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)
+![PHP 8.5](https://img.shields.io/badge/PHP-8.5-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-9.7-4479A1?logo=mysql&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+
+![Головна сторінка HackArena](docs/screenshots/home.jpg)
 
 ## Можливості
 
@@ -26,6 +32,22 @@
 - статистика: показники, топ-5 подій, діаграми за напрямами й тижнями;
 - список користувачів з пошуком.
 
+## Скриншоти
+
+| Каталог з фільтрами | Сторінка події |
+|---|---|
+| ![Каталог](docs/screenshots/catalog.jpg) | ![Сторінка події](docs/screenshots/event.jpg) |
+| **Особистий кабінет** | **Електронний квиток з QR-кодом** |
+| ![Кабінет](docs/screenshots/dashboard.jpg) | ![Квиток](docs/screenshots/ticket.jpg) |
+| **Пульт організатора** | **Статистика** |
+| ![Пульт організатора](docs/screenshots/admin.jpg) | ![Статистика](docs/screenshots/stats.jpg) |
+
+<p align="center">
+  <img src="docs/screenshots/mobile-home.jpg" width="260" alt="Головна на телефоні">
+  &nbsp;
+  <img src="docs/screenshots/mobile-event.jpg" width="260" alt="Сторінка події на телефоні">
+</p>
+
 ## Стек
 
 | | |
@@ -35,6 +57,12 @@
 | База даних | MySQL 8.4+ (розроблено й перевірено на MySQL 9.7) |
 | Тести | Pest 5 (Feature-тести на SQLite у пам'яті) |
 | Інше | bacon/bacon-qr-code — QR-коди у SVG |
+
+## База даних
+
+Чотири таблиці: `users`, `categories`, `items` (події), `applications` (заявки). Пара `user_id + item_id` у заявках унікальна, подію із заявками база не дасть видалити (`RESTRICT`). Докладно — у [docs/database.md](docs/database.md).
+
+![ER-діаграма](docs/er-diagram.svg)
 
 ## Встановлення
 
@@ -88,6 +116,8 @@
 
 Локально (`APP_ENV=local`) на сторінці входу є кнопки швидкого входу для обох ролей.
 
+Для публічної демо-версії в `.env` вмикається `HACKARENA_DEMO=true`: з'являються кнопки швидкого входу й банер «демо», а команда `php artisan hackarena:reset-demo` щоночі о 04:00 відновлює демодані й видаляє завантажені обкладинки. Для цього на сервері потрібен cron: `* * * * * php artisan schedule:run`.
+
 Демо-дані: 6 напрямів, 18 подій (14 опублікованих, 2 чернетки, 2 архівні), 51 користувач, понад 300 заявок, одна подія повністю заповнена.
 
 ## Тести
@@ -96,7 +126,7 @@
 php artisan test
 ```
 
-130 тестів, серед них 18 сценаріїв для демонстрації на захисті:
+135 тестів, серед них 18 сценаріїв для демонстрації на захисті:
 
 ```bash
 php artisan test --filter=Сценарій
@@ -104,7 +134,7 @@ php artisan test --filter=Сценарій
 
 Тести перевіряють права доступу, валідацію, завантаження файлів, ліміт місць і контрольний приклад з методички (20 місць, 15 заявок → 5 вільних → після заявки 4), фільтри каталогу, статистику та демо-дані.
 
-Тести працюють на SQLite у пам'яті. Блокування рядка `SELECT … FOR UPDATE` реально діє лише в MySQL, тому одночасні заявки перевірено окремо на MySQL 9.7: 10 паралельних процесів подали заявки на подію з 3 місцями — прийнято рівно 3, решта 7 отримали відмову «вільних місць не залишилося».
+Тести запускаються автоматично на GitHub Actions після кожного push (разом із перевіркою стилю Pint і збіркою фронтенду). Працюють на SQLite у пам'яті. Блокування рядка `SELECT … FOR UPDATE` реально діє лише в MySQL, тому одночасні заявки перевірено окремо на MySQL 9.7: 10 паралельних процесів подали заявки на подію з 3 місцями — прийнято рівно 3, решта 7 отримали відмову «вільних місць не залишилося».
 
 ## Структура
 
@@ -124,7 +154,7 @@ resources/
   js/modules/              таймери, фільтри, діалог підтвердження, прев'ю зображень
   views/                   Blade: layouts, components, pages, items, admin, errors
 lang/uk/                   українські повідомлення та форми множини
-docs/                      аналіз предметної області, опис і ER-діаграма БД
+docs/                      аналіз предметної області, опис і ER-діаграма БД, скриншоти
 tests/Feature/             Feature-тести (Pest)
 ```
 

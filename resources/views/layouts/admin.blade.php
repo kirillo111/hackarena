@@ -11,6 +11,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
+    @include('partials.demo-banner')
 @php
     $nav = [
         ['admin.dashboard', 'admin.dashboard', 'Огляд', 'grid'],

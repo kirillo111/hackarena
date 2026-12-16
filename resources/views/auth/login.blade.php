@@ -32,7 +32,7 @@
 
         @if ($demo)
             <div class="mt-10 border border-dashed border-line-2 p-4">
-                <p class="mono-label">Демо-доступ · лише локально</p>
+                <p class="mono-label">Демо-доступ · {{ app()->isLocal() ? 'лише локально' : 'дані оновлюються щоночі' }}</p>
                 <div class="mt-3 grid grid-cols-2 gap-2">
                     @foreach ($demo as $account)
                         <form method="POST" action="{{ route('login') }}">

@@ -16,8 +16,8 @@ class LoginController extends Controller
     {
         self::rememberBackUrl($request);
 
-        // Кнопки швидкого входу показуються лише локально (для захисту курсової)
-        $demo = app()->isLocal() ? [
+        // Кнопки швидкого входу: локально (для захисту курсової) і в демо-версії
+        $demo = (app()->isLocal() || config('hackarena.demo')) ? [
             ['label' => 'Адміністратор', 'email' => 'admin@hackarena.test'],
             ['label' => 'Учасник', 'email' => 'user@hackarena.test'],
         ] : [];

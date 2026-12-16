@@ -66,4 +66,8 @@ return [
 
     'demo_password' => env('HACKARENA_DEMO_PASSWORD', 'password'),
 
+    // Демо-режим публічної версії: кнопки швидкого входу на сторінці входу,
+    // банер «демо» і щонічне відновлення демоданих (команда hackarena:reset-demo).
+    'demo' => (bool) env('HACKARENA_DEMO', false),
+
 ];
