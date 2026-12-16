@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1365 740" width="1365" height="740" font-family="Helvetica, Arial, sans-serif">
 <rect width="1365" height="740" fill="#ffffff"/>
 <text x="40" y="44" font-size="20" font-weight="700" fill="#0a0b0d">HackArena — ER-діаграма бази даних</text>
-<text x="40" y="66" font-size="12" fill="#6b7079" font-family="Menlo, Consolas, 'Courier New', monospace">MySQL 8 · 4 таблиці предметної області · зв'язки «один до багатьох»</text>
+<text x="40" y="66" font-size="12" fill="#6b7079" font-family="Menlo, Consolas, 'Courier New', monospace">MySQL · 4 таблиці предметної області · зв'язки «один до багатьох»</text>
 <g>
 <rect x="40" y="130" width="250" height="276" fill="#fff" stroke="#0a0b0d" stroke-width="1.2"/>
 <rect x="40" y="130" width="250" height="42" fill="#0a0b0d"/>

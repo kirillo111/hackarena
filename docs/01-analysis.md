@@ -144,7 +144,7 @@
 
 | ID | Вимога |
 |---|---|
-| N-01 | Стек: PHP 8.5, Laravel 13, Blade, Tailwind CSS 4, Vite, JavaScript, MySQL 8 |
+| N-01 | Стек: PHP 8.5, Laravel 13, Blade, Tailwind CSS 4, Vite, JavaScript, MySQL 8.4+ |
 | N-02 | Архітектура MVC; бізнес-логіка заявок і статистики винесена в сервісні класи |
 | N-03 | Захист від CSRF (токен у кожній формі), SQL-ін'єкцій (Eloquent, параметризовані запити) і XSS (екранування виводу в Blade) |
 | N-04 | Паролі зберігаються лише як bcrypt-хеш |

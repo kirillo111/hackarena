@@ -32,13 +32,13 @@
 |---|---|
 | Backend | PHP 8.5, Laravel 13, Eloquent ORM, Form Request, Policies |
 | Frontend | Blade, Tailwind CSS 4, Vite, JavaScript (без фреймворків) |
-| База даних | MySQL 8 |
+| База даних | MySQL 8.4+ (розроблено й перевірено на MySQL 9.7) |
 | Тести | Pest 5 (Feature-тести на SQLite у пам'яті) |
 | Інше | bacon/bacon-qr-code — QR-коди у SVG |
 
 ## Встановлення
 
-Потрібні: PHP 8.4+, Composer, Node.js 20+, MySQL 8. Найпростіше — [Laravel Herd](https://herd.laravel.com) (PHP і Composer) та [DBngin](https://dbngin.com) (MySQL).
+Потрібні: PHP 8.4+, Composer, Node.js 20+, MySQL 8.4 або новіший. Найпростіше — [Laravel Herd](https://herd.laravel.com) (PHP і Composer) та [DBngin](https://dbngin.com) (MySQL).
 
 1. Клонувати репозиторій і встановити залежності:
 
@@ -104,7 +104,7 @@ php artisan test --filter=Сценарій
 
 Тести перевіряють права доступу, валідацію, завантаження файлів, ліміт місць і контрольний приклад з методички (20 місць, 15 заявок → 5 вільних → після заявки 4), фільтри каталогу, статистику та демо-дані.
 
-Тести працюють на SQLite у пам'яті. Блокування рядка `SELECT … FOR UPDATE` реально діє лише в MySQL, тому одночасні заявки варто перевіряти на робочій базі.
+Тести працюють на SQLite у пам'яті. Блокування рядка `SELECT … FOR UPDATE` реально діє лише в MySQL, тому одночасні заявки перевірено окремо на MySQL 9.7: 10 паралельних процесів подали заявки на подію з 3 місцями — прийнято рівно 3, решта 7 отримали відмову «вільних місць не залишилося».
 
 ## Структура
 

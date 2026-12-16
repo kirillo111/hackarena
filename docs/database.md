@@ -1,6 +1,6 @@
 # База даних HackArena
 
-СУБД — MySQL 8 (кодування `utf8mb4`, порівняння `utf8mb4_unicode_ci`). Структура створюється міграціями Laravel (`database/migrations`), демонстраційні дані — сидерами (`database/seeders`).
+СУБД — MySQL 8.4 або новіша, розроблено на MySQL 9.7 (кодування `utf8mb4`, порівняння `utf8mb4_unicode_ci`). Структура створюється міграціями Laravel (`database/migrations`), демонстраційні дані — сидерами (`database/seeders`).
 
 ![ER-діаграма](er-diagram.svg)
 
