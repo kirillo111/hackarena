@@ -27,7 +27,7 @@
             <div class="space-y-5">
                 <div>
                     <label for="title" class="label">Назва *</label>
-                    <input id="title" name="title" type="text" value="{{ $value('title') }}" maxlength="150" required class="input {{ $err('title') }}">
+                    <input id="title" name="title" type="text" value="{{ $value('title') }}" minlength="5" maxlength="150" required class="input {{ $err('title') }}">
                     @error('title') <p class="field-error">{{ $message }}</p> @enderror
                 </div>
 
@@ -117,7 +117,7 @@
             <div class="space-y-5">
                 <div>
                     <label for="capacity" class="label">Кількість місць *</label>
-                    <input id="capacity" name="capacity" type="number" min="{{ max(1, $activeCount) }}" max="1000" value="{{ $value('capacity') }}" required class="input tabular {{ $err('capacity') }}">
+                    <input id="capacity" name="capacity" type="number" min="{{ max(1, $activeCount) }}" max="10000" value="{{ $value('capacity') }}" required class="input tabular {{ $err('capacity') }}">
                     @error('capacity')
                         <p class="field-error">{{ $message }}</p>
                     @else

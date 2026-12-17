@@ -32,7 +32,7 @@ class UpdateItemRequest extends StoreItemRequest
     {
         $active = $this->item()->activeApplications()->count();
 
-        return ['required', 'integer', 'min:'.max(1, $active), 'max:1000'];
+        return ['required', 'integer', 'min:'.max(1, $active), 'max:10000'];
     }
 
     public function messages(): array

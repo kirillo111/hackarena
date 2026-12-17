@@ -33,7 +33,7 @@ class StoreItemRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'string', 'min:3', 'max:150'],
+            'title' => ['required', 'string', 'min:5', 'max:150'],
             'description' => ['required', 'string', 'min:20', 'max:5000'],
             'category_id' => ['required', 'integer', 'exists:categories,id'],
             'type' => ['required', Rule::in(array_keys(config('hackarena.types')))],
@@ -61,7 +61,7 @@ class StoreItemRequest extends FormRequest
      */
     protected function capacityRules(): array
     {
-        return ['required', 'integer', 'min:1', 'max:1000'];
+        return ['required', 'integer', 'min:1', 'max:10000'];
     }
 
     /**
